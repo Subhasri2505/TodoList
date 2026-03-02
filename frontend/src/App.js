@@ -13,8 +13,9 @@ function App() {
   const [filter, setFilter] = useState('all'); // all, active, completed
   const [deleteConfirm, setDeleteConfirm] = useState(null);
 
-  // API base URL
-  const API_URL = process.env.REACT_APP_API_URL || "http://localhost:5000";
+  // API base URL — hardcoded because .env.production is gitignored
+  // and won't be available on Netlify builds
+  const API_URL = "https://todolist-backend-x5fj.onrender.com";
 
   // Load todos from backend on page load
   const fetchTodos = useCallback(async () => {
