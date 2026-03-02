@@ -21,7 +21,7 @@ function App() {
     try {
       setLoading(true);
       setError(null);
-      const res = await axios.get(`https://todolist-backend-x5fj.onrender.com/api/todos`);
+      const res = await axios.get(`${API_URL}/api/todos`);
       setTodos(res.data);
     } catch (err) {
       console.error('Error fetching todos:', err);
