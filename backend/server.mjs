@@ -15,10 +15,10 @@ app.use(cors());
 app.use(express.json());
 require("dotenv").config();
 // MongoDB Connection
-//const mongoURI = process.env.MONGO_URI || "mongodb+srv://sarumugasamysubhasri655_db_user:Subhasri2006@cluster0.dzfqfzb.mongodb.net/?appName=Cluster0";
+const mongoURI = process.env.MONGO_URI || "mongodb+srv://sarumugasamysubhasri655_db_user:Subhasri2006@cluster0.dzfqfzb.mongodb.net/?appName=Cluster0";
 
 mongoose
-  .connect(process.env.MONGO_URI)
+  .connec(mongoURI)
   .then(() => console.log("✅ Connected to MongoDB:", mongoURI))
   .catch((err) => console.error("❌ MongoDB connection error:", err));
 
