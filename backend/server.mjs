@@ -4,13 +4,9 @@ import express from "express";
 import mongoose from "mongoose";
 import todoRoutes from "./routes/todoRoutes.mjs";
 
-// Load correct env file
-const envFile =
-  process.env.NODE_ENV === "production"
-    ? ".env.production"
-    : ".env.development";
-
-dotenv.config({ path: envFile });
+// Load environment variables
+dotenv.config({ path: ".env.development" });
+dotenv.config(); // Fallback to .env if it exists
 
 const app = express();
 

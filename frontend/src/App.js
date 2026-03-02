@@ -14,14 +14,14 @@ function App() {
   const [deleteConfirm, setDeleteConfirm] = useState(null);
 
   // API base URL
-  const API_URL = process.env.REACT_APP_API_URL || "https://todolist-backend-x5fj.onrender.com";
+  const API_URL = process.env.REACT_APP_API_URL || "http://localhost:5000";
 
   // Load todos from backend on page load
   const fetchTodos = useCallback(async () => {
     try {
       setLoading(true);
       setError(null);
-      const res = await axios.get(`${API_URL}/api/todos`);
+      const res = await axios.get(`https://todolist-backend-x5fj.onrender.com/api/todos`);
       setTodos(res.data);
     } catch (err) {
       console.error('Error fetching todos:', err);
