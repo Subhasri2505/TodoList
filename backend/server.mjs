@@ -4,22 +4,38 @@ import express from "express";
 import mongoose from "mongoose";
 import todoRoutes from "./routes/todoRoutes.mjs";
 
-// Load correct env file
-const envFile =
-  process.env.NODE_ENV === "production"
-    ? ".env.production"
-    : ".env.development";
-
-dotenv.config({ path: envFile });
+// Load environment variables
+dotenv.config({ path: ".env.development" });
+dotenv.config(); // Fallback to .env if it exists
 
 const app = express();
 
-// Middlewares
-app.use(cors());
-app.use(express.json());
+// Allowed origins (Netlify frontend + local dev)
+const allowedOrigins = [
+  "https://todolist-frontend-subhasri.netlify.app",
+  process.env.FRONTEND_URL,
+  "http://localhost:3000",
+].filter(Boolean);
 
+// Middlewares
+app.use(
+  cors({
+    origin: function (origin, callback) {
+      // allow requests with no origin (like mobile apps, curl, Postman)
+      if (!origin) return callback(null, true);
+      if (allowedOrigins.includes(origin)) {
+        callback(null, true);
+      } else {
+        callback(new Error("Not allowed by CORS: " + origin));
+      }
+    },
+    methods: ["GET", "POST", "PUT", "DELETE"],
+    allowedHeaders: ["Content-Type"],
+  })
+);
+app.use(express.json());
 // MongoDB Connection
-const mongoURI = process.env.MONGO_URI || "mongodb://localhost:27017/Todolist";
+const mongoURI = process.env.MONGO_URI || "mongodb+srv://sarumugasamysubhasri655_db_user:Subhasri2006@cluster0.dzfqfzb.mongodb.net/?appName=Cluster0";
 
 mongoose
   .connect(mongoURI)
@@ -30,7 +46,6 @@ mongoose
 app.use("/api/todos", todoRoutes);
 
 // Start Server
-const PORT = process.env.PORT || 5000;
-app.listen(PORT, () =>
-  console.log(`🚀 Server running on http://localhost:${PORT}`)
-);
+app.listen(5000, "0.0.0.0", () => {
+  console.log("Server running");
+});
