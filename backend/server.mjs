@@ -12,9 +12,8 @@ const app = express();
 
 // Allowed origins (Netlify frontend + local dev)
 const allowedOrigins = [
-  "https://todolist-frontend-subhasri.netlify.app",
+  "https://todo-list-delta-three-83.vercel.app",
   process.env.FRONTEND_URL,
-  "http://localhost:3000",
 ].filter(Boolean);
 
 // Middlewares
